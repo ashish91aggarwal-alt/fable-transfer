@@ -60,9 +60,9 @@ def commons(q, n, dest, idx):
         m = ii.get("extmetadata", {}); lic = (m.get("LicenseShortName") or {}).get("value", "")
         if not OK_LIC.search(lic): continue
         url = ii["url"]
-        if ii["width"] > 2400:   # standard thumbnail step, served from cache
+        if ii["width"] > 1920:   # standard thumbnail step, served from cache
             fn = ii["url"].split("/")[-1]
-            url = ii["url"].replace("/commons/", "/commons/thumb/") + f"/2560px-{fn}"
+            url = ii["url"].replace("/commons/", "/commons/thumb/") + f"/1920px-{fn}"
         print("  get", pg["title"][5:60], flush=True)
         try: data = get(url)
         except Exception as e: print("fail", pg["title"], e); continue
