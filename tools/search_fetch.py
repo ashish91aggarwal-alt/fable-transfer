@@ -18,13 +18,14 @@ def get(url, tries=4):
     for a in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and a < tries - 1 and "loc.gov" not in url:
                 w = int(e.headers.get("Retry-After") or 0) or 15 * (a + 1); print("wait", w, url[:80]); time.sleep(w); continue
             raise
-        except Exception:
+        except Exception as e:
+            print("  retry", type(e).__name__, url[:70], flush=True)
             if a < tries - 1: time.sleep(10); continue
             raise
 
@@ -47,7 +48,7 @@ def slug(s):
 
 def commons(q, n, dest, idx):
     p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{q} filetype:bitmap", "gsrnamespace": "6",
-         "gsrlimit": str(min(50, n * 3)), "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "2400"}
+         "gsrlimit": str(min(50, n * 3)), "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata"}
     pages = sorted(jget("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)).get("query", {}).get("pages", {}).values(),
                    key=lambda x: x.get("index", 0))
     got = 0
@@ -55,9 +56,14 @@ def commons(q, n, dest, idx):
         if got >= n: break
         ii = (pg.get("imageinfo") or [None])[0]
         if not ii or min(ii["width"], ii["height"]) < 300: continue
+        if ii.get("mime") not in ("image/jpeg", "image/png"): continue
         m = ii.get("extmetadata", {}); lic = (m.get("LicenseShortName") or {}).get("value", "")
         if not OK_LIC.search(lic): continue
-        url = ii.get("thumburl") if ii["width"] > 2400 else ii["url"]
+        url = ii["url"]
+        if ii["width"] > 2400:   # standard thumbnail step, served from cache
+            fn = ii["url"].split("/")[-1]
+            url = ii["url"].replace("/commons/", "/commons/thumb/") + f"/2560px-{fn}"
+        print("  get", pg["title"][5:60], flush=True)
         try: data = get(url)
         except Exception as e: print("fail", pg["title"], e); continue
         k = len(idx) + 1; name = f"S{k:03d}_{slug(pg['title'][5:])}"
