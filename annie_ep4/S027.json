@@ -1,0 +1,17 @@
+{
+ "id": "S027",
+ "file": "S027_snap_recipients_by_county_png.jpg",
+ "source": "commons",
+ "title": "File:SNAP recipients by County.png",
+ "page": "https://commons.wikimedia.org/wiki/File:SNAP_recipients_by_County.png",
+ "license": "CC0",
+ "artist": "Wikideas1",
+ "date": "2025-11-08",
+ "desc": "SNAP recipients by County. Some County data is missing and is blank and the background gray.",
+ "credit": "Own work made with QGIS and data from   \nhttps://frac.org/maps/snap-county-map/tables/snap-county-tab-2021.html \nMap and data on Datawrapper too  \n\nhttps://datawrapper.dwcdn.net/7xPS2/1/",
+ "query": "Carlisle Graham Niagara",
+ "size": [
+  1280,
+  700
+ ]
+}
