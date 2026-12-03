@@ -48,7 +48,7 @@ def slug(s):
 
 def commons(q, n, dest, idx):
     p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{q} filetype:bitmap", "gsrnamespace": "6",
-         "gsrlimit": str(min(50, n * 3)), "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata"}
+         "gsrlimit": str(min(50, n * 3)), "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1280"}
     pages = sorted(jget("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)).get("query", {}).get("pages", {}).values(),
                    key=lambda x: x.get("index", 0))
     got = 0
@@ -59,10 +59,7 @@ def commons(q, n, dest, idx):
         if ii.get("mime") not in ("image/jpeg", "image/png"): continue
         m = ii.get("extmetadata", {}); lic = (m.get("LicenseShortName") or {}).get("value", "")
         if not OK_LIC.search(lic): continue
-        url = ii["url"]
-        if ii["width"] > 1920:   # standard thumbnail step, served from cache
-            fn = ii["url"].split("/")[-1]
-            url = ii["url"].replace("/commons/", "/commons/thumb/") + f"/1920px-{fn}"
+        url = ii.get("thumburl") if ii["width"] > 1280 and ii.get("thumburl") else ii["url"]
         print("  get", pg["title"][5:60], flush=True)
         try: data = get(url)
         except Exception as e: print("fail", pg["title"], e); continue
