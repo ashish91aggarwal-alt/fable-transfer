@@ -1,0 +1,18 @@
+P01_barrel_cat_bain|File:Queen-of-the-Mist.jpg
+P02_portrait|File:Annie Taylor.jpg
+P03_before_trip|File:Annie Taylor before her trip.jpg
+P04_leaves_barrel|File:Annietaylorwater.jpg
+P05_helped_ashore|File:Annie Taylor helped to shore.jpg
+P06_over_horseshoe_drawing|File:Over the Horseshoe.jpg
+P07_stereo_plank|File:Service-pnp-ds-09100-09162v.jpg
+P08_horseshoe_rijks|File:Horseshoe falls, RP-F-F02356.jpg
+P09_whirlpool_rapids|File:Whirlpool Rapids, looking up Niagara-LCCN2008678239.jpg
+P10_american_falls|File:American Falls, Niagara-LCCN2008676330.jpg
+P11_rapids_lewiston|File:Niagara Rapids from Lewiston Branch (NBY 7894).jpg
+P12_rapids_above|File:Rapids above the American Falls (NBY 7896).jpg
+P13_horseshoe_nby|File:Horseshoe Falls (NBY 10023).jpg
+P14_sister_island|File:Sister Island Bridge (NBY 1410).jpg
+P15_goat_island|File:View on Goat Island, Niagara, by E. & H.T. Anthony (Firm).jpg
+P16_winter_rapids|File:Niagara in Winter, Whirlpool Rapids (NBY 8590).jpg
+P17_whirlpool_nby|File:Whirlpool Rapids (NBY 809).jpg
+P18_grave_ccbysa|File:Annie's grave stone.jpg

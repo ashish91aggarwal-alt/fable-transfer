@@ -1,0 +1,49 @@
+name: fetch-commons
+# Downloads Wikimedia Commons files listed in fetch/*.txt ("name|File title" per line) into the folder
+# named by the list file (fetch/<folder>.txt -> <folder>/), as images at most 2400 px wide, then commits them.
+on:
+  push:
+    paths: ["fetch/*.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, time, urllib.parse, urllib.request
+          UA = "fable-transfer-fetch/1.0 (github.com/ashish91aggarwal-alt/fable-transfer)"
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": UA})
+              with urllib.request.urlopen(req, timeout=120) as r:
+                  return r.read()
+          for lst in sorted(pathlib.Path("fetch").glob("*.txt")):
+              dest = pathlib.Path(lst.stem); dest.mkdir(exist_ok=True)
+              for line in lst.read_text().splitlines():
+                  if "|" not in line: continue
+                  name, title = [x.strip() for x in line.split("|", 1)]
+                  out = dest / f"{name}.jpg"
+                  if out.exists(): continue
+                  q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+                                              "iiurlwidth": "2400", "titles": title, "redirects": "1"})
+                  page = list(json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values())[0]
+                  ii = page.get("imageinfo", [None])[0]
+                  if not ii: print("MISSING", title); continue
+                  url = ii["thumburl"] if ii["width"] > 2400 or not ii["url"].lower().endswith((".jpg", ".jpeg", ".png")) else ii["url"]
+                  out.write_bytes(get(url))
+                  m = ii.get("extmetadata", {})
+                  meta = {k: (m.get(k) or {}).get("value", "") for k in ("LicenseShortName", "Artist", "Credit", "DateTimeOriginal")}
+                  meta.update(title=title, source=page.get("title"), url=ii.get("descriptionurl"))
+                  (dest / f"{name}.json").write_text(json.dumps(meta, indent=1))
+                  print("got", name, out.stat().st_size); time.sleep(1)
+          PY
+      - name: commit
+        run: |
+          git config user.name "commons-fetch"; git config user.email "commons-fetch@users.noreply.github.com"
+          git add -A
+          git commit -m "fetch from Commons" || echo "nothing new"
+          git push
