@@ -1,3 +1,4 @@
+#skip (handled by the first run)
 news|Mrs. Taylor barrel Niagara falls|6|1901|1901
 news|Taylor barrel over Horseshoe Fall|4|1901|1901
 news|Anna Edson Taylor|4|1901|1921

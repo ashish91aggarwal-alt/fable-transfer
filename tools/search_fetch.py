@@ -121,7 +121,7 @@ def push(msg):
 
 for lst in sorted(pathlib.Path("fetch/search").glob("*.txt")):
     dest = pathlib.Path(lst.stem)
-    if (dest / "index.tsv").exists(): continue
+    if (dest / "index.tsv").exists() or lst.read_text().startswith("#skip"): continue
     dest.mkdir(exist_ok=True)
     done_f = dest / "done.txt"; done = set(done_f.read_text().splitlines()) if done_f.exists() else set()
     idx = [json.loads(p.read_text()) for p in sorted(dest.glob("S[0-9][0-9][0-9].json"))]
