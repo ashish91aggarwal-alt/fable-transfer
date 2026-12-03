@@ -1,0 +1,25 @@
+news|Mrs. Taylor barrel Niagara falls|6|1901|1901
+news|Taylor barrel over Horseshoe Fall|4|1901|1901
+news|Anna Edson Taylor|4|1901|1921
+loc|Annie Edson Taylor|8|1901|1921
+loc|Niagara Falls barrel|6|1895|1915
+commons|Pan-American Exposition 1901 Buffalo|18
+commons|Pan-American Exposition Electric Tower night|4
+commons|Horseshoe Fall Niagara 1890s photograph|10
+commons|Niagara Falls Detroit Publishing photochrom|12
+commons|Goat Island Niagara 1900|6
+commons|Upper Niagara River rapids|6
+commons|Maid of the Mist steamer 1900|4
+commons|Niagara Falls map 1900|6
+commons|Bay City Michigan 1900|8
+commons|Auburn New York 19th century|4
+commons|Victorian schoolteacher classroom 1890s|6
+commons|cooperage barrel making 1900|6
+commons|Carlisle Graham barrel Niagara|3
+commons|Bobby Leach barrel Niagara|4
+commons|Charles Stephens Niagara barrel 1920|2
+commons|Lockport New York 1900s|4
+commons|Oakwood Cemetery Niagara Falls|4
+commons|Niagara Falls tourists 1900|6
+commons|Niagara gorge whirlpool 1900|4
+commons|Kentucky oak barrel staves|3
