@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pillow
-      - run: python3 tools/search_fetch.py
+      - run: |
+          git config user.name "commons-fetch"; git config user.email "commons-fetch@users.noreply.github.com"
+          python3 -u tools/search_fetch.py
       - run: |
           git config user.name "commons-fetch"; git config user.email "commons-fetch@users.noreply.github.com"
           git add -A; git commit -m "archive search results" || echo "nothing new"
