@@ -17,10 +17,17 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, time, urllib.parse, urllib.request
           UA = "fable-transfer-fetch/1.0 (github.com/ashish91aggarwal-alt/fable-transfer)"
+          import urllib.error
           def get(url):
-              req = urllib.request.Request(url, headers={"User-Agent": UA})
-              with urllib.request.urlopen(req, timeout=120) as r:
-                  return r.read()
+              for attempt in range(6):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": UA})
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          return r.read()
+                  except urllib.error.HTTPError as e:
+                      if e.code != 429 or attempt == 5: raise
+                      wait = int(e.headers.get("Retry-After") or 0) or 15 * (attempt + 1)
+                      print("429, waiting", wait); time.sleep(wait)
           for lst in sorted(pathlib.Path("fetch").glob("*.txt")):
               dest = pathlib.Path(lst.stem); dest.mkdir(exist_ok=True)
               for line in lst.read_text().splitlines():
@@ -34,12 +41,16 @@ jobs:
                   ii = page.get("imageinfo", [None])[0]
                   if not ii: print("MISSING", title); continue
                   url = ii["thumburl"] if ii["width"] > 2400 or not ii["url"].lower().endswith((".jpg", ".jpeg", ".png")) else ii["url"]
-                  out.write_bytes(get(url))
+                  try:
+                      data = get(url)
+                  except Exception as e:
+                      print("FAILED", name, e); continue
+                  out.write_bytes(data)
                   m = ii.get("extmetadata", {})
                   meta = {k: (m.get(k) or {}).get("value", "") for k in ("LicenseShortName", "Artist", "Credit", "DateTimeOriginal")}
                   meta.update(title=title, source=page.get("title"), url=ii.get("descriptionurl"))
                   (dest / f"{name}.json").write_text(json.dumps(meta, indent=1))
-                  print("got", name, out.stat().st_size); time.sleep(1)
+                  print("got", name, out.stat().st_size); time.sleep(6)
           PY
       - name: commit
         run: |
