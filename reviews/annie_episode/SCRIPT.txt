@@ -1,0 +1,101 @@
+#T01_hook 0.93
+At sixty-three, a widowed schoolteacher climbed into a wooden barrel.
+Then she had herself cut loose in the river, above Niagara Falls.
+No one had ever survived the falls in a barrel.
+She did.
+So why did she die in poverty, with the public paying for her funeral?
+This is the story of Annie Edson Taylor. The Queen of the Mist.
+#T02_who 0.92
+Annie Edson was born in Auburn, New York, in October, eighteen thirty-eight. She was one of eight children.
+Her father owned a flour mill. He died when she was twelve, but he left the family comfortable.
+She trained as a teacher, and married a young man named David Taylor.
+They had a son. He died as a baby.
+Then her husband died too. By most accounts, he was killed in the Civil War.
+Annie was alone. And she kept moving.
+She taught dance in Bay City, Michigan. Music in Sault Sainte Marie. She tried San Antonio, Texas, and even Mexico City.
+Nothing lasted.
+By nineteen hundred, a fire had taken her home, and a bad investment had taken her savings.
+She did keep one secret. She told everyone she was forty-two.
+On the census that year, she knocked more than twenty years off her age.
+#T03_idea 0.93
+In the summer of nineteen-oh-one, the country was talking about Buffalo, New York.
+The Pan-American Exposition had opened there. A world's fair, lit by electric power from Niagara Falls.
+Millions of visitors came. And just down the river, the falls drew crowds of their own.
+Reading about it in her room in Bay City, Annie had an idea. She later said it came to her like a flash of light.
+She would go over Niagara Falls in a barrel.
+Daredevils had ridden barrels through the rapids below the falls for years. But no one had gone over the falls themselves, and lived.
+If she survived, Annie believed, the fame would make her rich.
+That September, President William McKinley was shot at the fair. He died eight days later.
+Annie kept going. Her plunge was set for late October, in the fair's final weeks.
+#T04_barrel 0.94
+She designed the barrel herself, and had a cardboard model made.
+A Bay City cooper built it from staves of Kentucky oak, bound with iron hoops.
+It stood about four and a half feet tall, and weighed around a hundred and sixty pounds.
+Inside, a mattress for padding, and a leather harness to hold her in place.
+To promote it, she took on a manager from Bay City. A man named Frank Russell.
+He put the barrel on show, but kept the name of its rider a secret.
+In October, they arrived at Niagara Falls.
+Then, according to the story, the barrel was tested. With a cat inside.
+The cat went over the Horseshoe Falls, and reportedly came out alive, with a cut on its head.
+It later posed for photographs with Annie, perched on top of the barrel.
+#T05_day 0.98
+October twenty-fourth, nineteen-oh-one. Annie's sixty-third birthday.
+The launch had already been delayed. Boatmen were afraid they would be helping a woman kill herself.
+At half past one, she stepped out in a long black dress, and a hat with ostrich feathers.
+A few thousand people lined the river.
+Two river men rowed her and the barrel out to Grass Island, more than a mile above the falls.
+Hidden in the reeds, she changed into a short skirt. Then she climbed inside, with her lucky heart-shaped pillow.
+They screwed down the lid, and pumped in air with a bicycle pump. A cork plugged the hole.
+Inside, she was strapped into the harness, wedged in with cushions, in complete darkness.
+A boat towed the barrel out into the Canadian current.
+At five minutes past four, they cut the rope.
+She heard an oar knock on the barrel. It was the signal. She was on her own.
+The barrel spun away through the upper rapids, striking the rocks, toward the edge.
+For eighteen minutes, Annie was alone in the dark.
+At four twenty-three, the barrel reached the brink of the Horseshoe Falls.
+It seemed to hang there, for a moment.
+And then it dropped. Around a hundred and sixty feet.
+#T06_rescue 0.93
+Below the falls, the barrel vanished into the spray.
+It was trapped behind the curtain of falling water. Then it broke free, and drifted toward the Canadian shore.
+It took rescuers until four forty to reach it.
+The lid would not come off. They had to cut the top of the barrel away.
+Inside, Annie Edson Taylor was alive.
+She was dazed and bleeding from a small cut on her head. But she was alive.
+Among the men who pulled her out was Carlisle Graham, an old daredevil who had ridden the rapids below the falls himself.
+She said the ride felt as though all Nature was being annihilated.
+And she said: nobody ought ever do that again.
+#T07_fame 0.92
+Within days, her name was in newspapers across the country.
+She was the first person ever to survive Niagara Falls in a barrel.
+Many papers printed her age as forty-three. Her secret held.
+She wrote a short account of her life, and sold copies to anyone who would buy one.
+She appeared at the Pan-American Exposition, and gave talks about the plunge.
+But she refused to perform in dime museums. She believed the feat alone should earn her a living.
+It did not.
+Then her manager, Frank Russell, disappeared. And he took the barrel with him.
+Annie spent most of her savings on private detectives to find it.
+They tracked it to Chicago. But by then, the money was gone.
+#T08_decline 0.87
+Annie went back to Niagara Falls.
+For years, she sat at a souvenir stand by the falls, beside a barrel, selling signed photographs of herself to tourists.
+She talked about going over again. She tried to write a novel. She worked as a clairvoyant.
+She even re-created the plunge for a film camera. The film was never seen.
+She blamed her failing health, and her failing eyesight, on the plunge.
+In February nineteen twenty-one, she entered the county infirmary in Lockport, New York. She told them she was fifty-seven.
+She was eighty-two.
+Annie Edson Taylor died there, on April twenty-ninth, nineteen twenty-one. She had no money.
+The public paid for her funeral.
+She was buried in Oakwood Cemetery, in a section now called Stunters' Rest.
+She lies beside Carlisle Graham, the man who helped pull her from the barrel.
+#T09_close 0.88
+Ten years after Annie, a stuntman named Bobby Leach went over in a steel barrel.
+He spent six months in hospital. Fifteen years later, newspapers reported, he died after slipping on an orange peel.
+In nineteen twenty, an English barber named Charles Stephens went over with an anvil strapped to his feet, for ballast.
+The anvil broke through the bottom of the barrel. All that was ever found was his right arm.
+Others followed. Not all of them came back.
+Every daredevil who has survived the falls since then went over the Horseshoe, where Annie went first.
+She beat Niagara Falls.
+But the fortune she risked her life for never came.
+She became the first person to survive the falls in a barrel.
+And she spent the rest of her life paying for that one extraordinary decision.
